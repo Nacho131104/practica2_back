@@ -51,6 +51,15 @@ app.post("/ld",(req,res)=>{
     //al añadir uno siempre tendra el id del tamaño +1
     const nuevoId = LDS.length +1 
 
+    if(typeof(filmName) !== "string" || typeof(rotationType) !== "string" ||typeof(region) !== "string" || typeof(lenghtMinutes) !== "number" || typeof(videoFormat) !== "string"){
+        return res.status(400).send("Algun tipo no es valido")
+    }
+
+
+
+    if(filmName.trim()==="" || rotationType.trim()==="" || region.trim() ==="" || videoFormat.trim()==="" || lenghtMinutes=== undefined){
+        return res.status(400).send("hay algun parametro vacio")
+    }
     //hay que tener todos los parametros para poder añadir un ld
     if(!filmName || !rotationType || !region || !lenghtMinutes || !videoFormat){
         return res.status(400).send("Error, se necesitan todos los parametros")
@@ -64,9 +73,6 @@ app.post("/ld",(req,res)=>{
         return res.status(404).send("Error,tipo de videoFormat no disponible")
     }
 
-    if(typeof(filmName) !== "string" || typeof(rotationType) !== "string" ||typeof(region) !== "string" || typeof(lenghtMinutes) !== "number" || typeof(videoFormat) !== "string"){
-        return res.status(400).send("Algun tipo no es valido")
-    }
 
     const nuevoLd = {
         id:nuevoId,
