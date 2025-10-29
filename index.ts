@@ -64,6 +64,10 @@ app.post("/ld",(req,res)=>{
         return res.status(404).send("Error,tipo de videoFormat no disponible")
     }
 
+    if(typeof(filmName) !== "string" || typeof(rotationType) !== "string" ||typeof(region) !== "string" || typeof(lenghtMinutes) !== "number" || typeof(videoFormat) !== "string"){
+        return res.status(400).send("Algun tipo no es valido")
+    }
+
     const nuevoLd = {
         id:nuevoId,
         ...req.body
@@ -76,7 +80,7 @@ app.post("/ld",(req,res)=>{
 
 app.delete("/ld/:id",(req,res)=>{
     const id = req.params.id
-    if(id == undefined) {return res.status(404).send("Error, id no especificado")}
+    if(id.length ==0) {return res.status(404).send("Error, id no especificado")}
     
     const ld = LDS.filter((disc)=> disc.id.toString() == id)
 
