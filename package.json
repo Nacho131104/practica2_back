@@ -16,5 +16,11 @@
   "bugs": {
     "url": "https://github.com/Nacho131104/practica2_back/issues"
   },
-  "homepage": "https://github.com/Nacho131104/practica2_back#readme"
+  "homepage": "https://github.com/Nacho131104/practica2_back#readme",
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
 }
